@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Universitaria Unificada</title>
+    <style>
+        /* --- ESTILOS VISUALES (Mismo diseño tuyo) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        h1 {
+            text-align: center;
+            color: #06b6d4;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Tarjetas */
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #06b6d4;
+        }
+
+        /* Títulos de Sección */
+        h2 {
+            color: #06b6d4;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            font-size: 0.6em;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .soap-badge {
+            background: #f59e0b;
+        }
+
+        /* Naranja para Python */
+        .rest-badge {
+            background: #ef4444;
+        }
+
+        /* Rojo para Java */
+
+        /* Formularios */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #94a3b8;
+            font-size: 0.85em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 8px;
+            color: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #06b6d4;
+        }
+
+        /* Botones */
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .btn-crear {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+
+        .btn-eliminar {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+
+        .btn-editar {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* Mensajes */
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        .success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="full-width">🎓 Plataforma Universitaria Unificada</h1>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>
+                <span>🐍 Alumnos</span>
+                <span class="badge soap-badge">SOAP / Python</span>
+            </h2>
+
+            <form id="formCrearAlumno">
+                <h3>Registrar Nuevo</h3><br>
+                <div class="form-group">
+                    <input type="text" id="nombreAlumno" placeholder="Nombre Completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="matriculaAlumno" placeholder="Matrícula (Ej: A001)" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="carreraAlumno" placeholder="Carrera" required>
+                </div>
+                <button type="submit" class="btn-crear">Guardar Alumno</button>
+                <div id="msgAlumnoCrear" class="message"></div>
+            </form>
+
+            <hr style="border: 0; border-top: 1px solid #334155; margin: 25px 0;">
+
+            <form id="formEliminarAlumno">
+                <h3>Eliminar Alumno</h3><br>
+                <div class="form-group">
+                    <input type="text" id="matriculaEliminar" placeholder="Matrícula a Eliminar" required>
+                </div>
+                <button type="submit" class="btn-eliminar">Eliminar en BD</button>
+                <div id="msgAlumnoEliminar" class="message"></div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>
+                <span>☕ Cursos</span>
+                <span class="badge rest-badge">REST / Java</span>
+            </h2>
+
+            <form id="formCrearCurso">
+                <h3>Crear Curso</h3><br>
+                <div class="form-group">
+                    <input type="text" id="nombreCurso" placeholder="Nombre del Curso" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="fechaCurso" placeholder="Fecha Inicio (YYYY-MM-DD)" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="creditosCurso" placeholder="Créditos" required>
+                </div>
+                <button type="submit" class="btn-crear">Guardar Curso</button>
+                <div id="msgCursoCrear" class="message"></div>
+            </form>
+
+            <hr style="border: 0; border-top: 1px solid #334155; margin: 25px 0;">
+
+            <form id="formEditarCurso">
+                <h3>Editar Curso</h3><br>
+                <p style="font-size: 0.8em; color: #64748b; margin-bottom: 10px;">Busca por nombre exacto para editar
+                </p>
+                <div class="form-group">
+                    <input type="text" id="busquedaNombre" placeholder="Nombre del Curso a Editar" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="nuevaFecha" placeholder="Nueva Fecha (YYYY-MM-DD)" required>
+                </div>
+                <button type="submit" class="btn-editar">Actualizar Curso</button>
+                <div id="msgCursoEditar" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN DE PUERTOS ---
+        const URL_PYTHON = 'http://localhost:5001/api/puente'; // Tu puente Flask
+        const URL_JAVA = 'http://localhost:8080/api/cursos'; // Tu API Spring Boot
+
+        // ==========================================
+        // LÓGICA DE ALUMNOS (PYTHON)
+        // ==========================================
+
+        // 1. Crear Alumno
+        document.getElementById('formCrearAlumno').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('msgAlumnoCrear');
+
+            try {
+                const response = await fetch(`${URL_PYTHON}/crear`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre: document.getElementById('nombreAlumno').value,
+                        matricula: document.getElementById('matriculaAlumno').value,
+                        carrera: document.getElementById('carreraAlumno').value
+                    })
+                });
+                const data = await response.json();
+                mostrarMensaje(msg, data.success, data.message);
+                if (data.success) e.target.reset();
+            } catch (err) { mostrarMensaje(msg, false, "Error conectando con Python (5001)"); }
+        });
+
+        // 2. Eliminar Alumno
+        document.getElementById('formEliminarAlumno').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('msgAlumnoEliminar');
+            const matricula = document.getElementById('matriculaEliminar').value;
+
+            if (!confirm(`¿Seguro que eliminas al alumno ${matricula}?`)) return;
+
+            try {
+                const response = await fetch(`${URL_PYTHON}/eliminar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ matricula: matricula })
+                });
+                const data = await response.json();
+                mostrarMensaje(msg, data.success, data.message);
+                if (data.success) e.target.reset();
+            } catch (err) { mostrarMensaje(msg, false, "Error conectando con Python (5001)"); }
+        });
+
+        // ==========================================
+        // LÓGICA DE CURSOS (JAVA)
+        // ==========================================
+
+        // 3. Crear Curso
+        document.getElementById('formCrearCurso').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('msgCursoCrear');
+
+            try {
+                const response = await fetch(URL_JAVA, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre: document.getElementById('nombreCurso').value,
+                        fechaInicio: document.getElementById('fechaCurso').value,
+                        creditos: document.getElementById('creditosCurso').value
+                    })
+                });
+
+                if (response.ok) {
+                    mostrarMensaje(msg, true, "Curso creado en Java REST");
+                    e.target.reset();
+                } else {
+                    mostrarMensaje(msg, false, "Error al crear curso");
+                }
+            } catch (err) { mostrarMensaje(msg, false, "Error conectando con Java (8080). ¿Activaste @CrossOrigin?"); }
+        });
+
+        // 4. Editar Curso (PUT)
+        document.getElementById('formEditarCurso').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('msgCursoEditar');
+
+            const nombreBusqueda = document.getElementById('busquedaNombre').value;
+            const nuevaFecha = document.getElementById('nuevaFecha').value;
+
+            try {
+                // Java espera un PUT con el cuerpo JSON para actualizar
+                const response = await fetch(`${URL_JAVA}/editar`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre: nombreBusqueda, // Usamos el nombre para buscar (según tu requerimiento)
+                        fechaInicio: nuevaFecha
+                    })
+                });
+
+                if (response.ok) {
+                    mostrarMensaje(msg, true, "Curso actualizado correctamente");
+                    e.target.reset();
+                } else {
+                    mostrarMensaje(msg, false, "No se encontró el curso o error interno");
+                }
+            } catch (err) { mostrarMensaje(msg, false, "Error conectando con Java (8080)"); }
+        });
+
+        // Función Helper para Mensajes
+        function mostrarMensaje(elemento, exito, texto) {
+            elemento.style.display = 'block';
+            elemento.className = exito ? 'message success' : 'message error';
+            elemento.innerText = (exito ? '✅ ' : '❌ ') + texto;
+            setTimeout(() => elemento.style.display = 'none', 5000);
+        }
+    </script>
+</body>
+
+</html>

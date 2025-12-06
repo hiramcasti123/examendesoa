@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Universitario - Gestión de Alumnos y Cursos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #666;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: #4caf50;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+            color: #f44336;
+        }
+
+        .api-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-soap {
+            background: rgba(156, 39, 176, 0.2);
+            color: #ce93d8;
+            border: 1px solid rgba(156, 39, 176, 0.4);
+        }
+
+        .badge-rest {
+            background: rgba(33, 150, 243, 0.2);
+            color: #64b5f6;
+            border: 1px solid rgba(33, 150, 243, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 968px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Estilos para las tablas */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+        }
+
+        tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .loading-cell {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 30px;
+        }
+
+        .empty-cell {
+            text-align: center;
+            color: #666;
+            padding: 30px;
+        }
+
+        .table-id {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .table-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Sistema Universitario</h1>
+            <p class="subtitle">Gestión Integral de Alumnos y Cursos</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- SECCIÓN IZQUIERDA: GESTIÓN DE ALUMNOS (SOAP) -->
+            <div class="section">
+                <h2 class="section-title">👨‍🎓 Gestión de Alumnos</h2>
+                <p class="section-subtitle">
+                    <span class="api-badge badge-soap">SOAP API</span>
+                    http://localhost:5001
+                </p>
+
+                <!-- Formulario 1: Crear Alumno -->
+                <div class="card">
+                    <h3 class="card-title">➕ Crear Alumno</h3>
+                    <form id="formCrearAlumno">
+                        <div class="form-group">
+                            <label for="alumnoNombre">Nombre Completo</label>
+                            <input type="text" id="alumnoNombre" placeholder="Ej: Juan Pérez García" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="alumnoMatricula">Matrícula</label>
+                            <input type="text" id="alumnoMatricula" placeholder="Ej: A12345" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="alumnoCarrera">Carrera</label>
+                            <input type="text" id="alumnoCarrera" placeholder="Ej: Ingeniería en Sistemas" required>
+                        </div>
+                        <button type="submit" class="btn-create">Crear Alumno</button>
+                        <div id="msgCrearAlumno" class="message"></div>
+                    </form>
+                </div>
+
+                <!-- Formulario 2: Eliminar Alumno -->
+                <div class="card">
+                    <h3 class="card-title">🗑️ Eliminar Alumno</h3>
+                    <form id="formEliminarAlumno">
+                        <div class="form-group">
+                            <label for="alumnoMatriculaEliminar">Matrícula del Alumno</label>
+                            <input type="text" id="alumnoMatriculaEliminar" placeholder="Ej: A12345" required>
+                        </div>
+                        <button type="submit" class="btn-delete">Eliminar Alumno</button>
+                        <div id="msgEliminarAlumno" class="message"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DERECHA: GESTIÓN DE CURSOS (REST) -->
+            <div class="section">
+                <h2 class="section-title">📚 Gestión de Cursos</h2>
+                <p class="section-subtitle">
+                    <span class="api-badge badge-rest">REST API</span>
+                    http://localhost:8080
+                </p>
+
+                <!-- Formulario 3: Crear Curso -->
+                <div class="card">
+                    <h3 class="card-title">➕ Crear Curso</h3>
+                    <form id="formCrearCurso">
+                        <div class="form-group">
+                            <label for="cursoNombre">Nombre del Curso</label>
+                            <input type="text" id="cursoNombre" placeholder="Ej: Programación Avanzada" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cursoFechaInicio">Fecha de Inicio</label>
+                            <input type="date" id="cursoFechaInicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cursoCreditos">Créditos</label>
+                            <input type="number" id="cursoCreditos" placeholder="Ej: 8" min="1" max="20" required>
+                        </div>
+                        <button type="submit" class="btn-create">Crear Curso</button>
+                        <div id="msgCrearCurso" class="message"></div>
+                    </form>
+                </div>
+
+                <!-- Formulario 4: Editar Curso -->
+                <div class="card">
+                    <h3 class="card-title">✏️ Editar Fecha de Curso</h3>
+                    <form id="formEditarCurso">
+                        <div class="form-group">
+                            <label for="cursoBuscar">Buscar por Nombre o ID</label>
+                            <input type="text" id="cursoBuscar" placeholder="Ej: Programación Avanzada o 1" required>
+                            <small style="color: #888; font-size: 0.8rem; margin-top: 5px; display: block;">
+                                💡 Puedes buscar por nombre del curso o por su ID numérico
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="cursoNuevaFecha">Nueva Fecha de Inicio</label>
+                            <input type="date" id="cursoNuevaFecha" required>
+                        </div>
+                        <button type="submit" class="btn-edit">Actualizar Fecha</button>
+                        <div id="msgEditarCurso" class="message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE TABLAS: VISUALIZACIÓN DE DATOS -->
+        <div class="main-grid">
+            <!-- Tabla de Alumnos -->
+            <div class="section">
+                <h2 class="section-title">📋 Alumnos Registrados</h2>
+                <p class="section-subtitle">
+                    <span class="api-badge badge-soap">SOAP API</span>
+                    Actualización automática
+                </p>
+                <div class="table-container">
+                    <table id="tablaAlumnos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Matrícula</th>
+                                <th>Carrera</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaAlumnosBody">
+                            <tr>
+                                <td colspan="4" class="loading-cell">Cargando datos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabla de Cursos -->
+            <div class="section">
+                <h2 class="section-title">📋 Cursos Disponibles</h2>
+                <p class="section-subtitle">
+                    <span class="api-badge badge-rest">REST API</span>
+                    Actualización automática
+                </p>
+                <div class="table-container">
+                    <table id="tablaCursos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Fecha Inicio</th>
+                                <th>Créditos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCursosBody">
+                            <tr>
+                                <td colspan="4" class="loading-cell">Cargando datos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // FUNCIONES PARA CARGAR DATOS EN LAS TABLAS
+        // ============================================================================
+
+        async function cargarAlumnos() {
+            const tbody = document.getElementById('tablaAlumnosBody');
+
+            try {
+                const response = await fetch('http://localhost:5001/api/puente/listar');
+
+                if (response.ok) {
+                    const alumnos = await response.json();
+
+                    if (alumnos.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="4" class="empty-cell">
+                                    No hay alumnos registrados
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        tbody.innerHTML = alumnos.map(alumno => `
+                            <tr>
+                                <td class="table-id">${alumno.id}</td>
+                                <td><strong>${alumno.nombre}</strong></td>
+                                <td><span class="table-badge">${alumno.matricula}</span></td>
+                                <td>${alumno.carrera}</td>
+                            </tr>
+                        `).join('');
+                    }
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="empty-cell">
+                                ❌ Error al cargar alumnos
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-cell">
+                            ❌ Error de conexión: Verifica que el servidor SOAP esté corriendo
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        async function cargarCursos() {
+            const tbody = document.getElementById('tablaCursosBody');
+
+            try {
+                const response = await fetch('http://localhost:8080/api/cursos');
+
+                if (response.ok) {
+                    const cursos = await response.json();
+
+                    if (cursos.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="4" class="empty-cell">
+                                    No hay cursos registrados
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        tbody.innerHTML = cursos.map(curso => `
+                            <tr>
+                                <td class="table-id">${curso.id}</td>
+                                <td><strong>${curso.nombre}</strong></td>
+                                <td>${curso.fechaInicio || 'Sin fecha'}</td>
+                                <td><span class="table-badge">${curso.creditos} créditos</span></td>
+                            </tr>
+                        `).join('');
+                    }
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="empty-cell">
+                                ❌ Error al cargar cursos
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-cell">
+                            ❌ Error de conexión: Verifica que el servidor REST esté corriendo
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // ============================================================================
+        // UTILIDADES
+        // ============================================================================
+
+        function showMessage(elementId, message, isSuccess) {
+            const msgElement = document.getElementById(elementId);
+            msgElement.textContent = message;
+            msgElement.className = `message ${isSuccess ? 'success' : 'error'}`;
+            msgElement.style.display = 'block';
+
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                msgElement.style.display = 'none';
+            }, 5000);
+        }
+
+        function setLoading(button, isLoading) {
+            if (isLoading) {
+                button.disabled = true;
+                button.style.opacity = '0.6';
+                button.textContent = 'Procesando...';
+            } else {
+                button.disabled = false;
+                button.style.opacity = '1';
+            }
+        }
+
+        // ============================================================================
+        // GESTIÓN DE ALUMNOS (SOAP API)
+        // ============================================================================
+
+        // Formulario 1: Crear Alumno
+        document.getElementById('formCrearAlumno').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const button = e.target.querySelector('button');
+            const originalText = button.textContent;
+            setLoading(button, true);
+
+            const data = {
+                nombre: document.getElementById('alumnoNombre').value.trim(),
+                matricula: document.getElementById('alumnoMatricula').value.trim(),
+                carrera: document.getElementById('alumnoCarrera').value.trim()
+            };
+
+            try {
+                const response = await fetch('http://localhost:5001/api/puente/crear', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('msgCrearAlumno', `✅ ${result.message}`, true);
+                    e.target.reset();
+                    cargarAlumnos(); // Actualizar tabla
+                } else {
+                    showMessage('msgCrearAlumno', `❌ ${result.message}`, false);
+                }
+            } catch (error) {
+                showMessage('msgCrearAlumno', `❌ Error de conexión: ${error.message}. Verifica que el servidor esté corriendo en http://localhost:5001`, false);
+            } finally {
+                button.textContent = originalText;
+                setLoading(button, false);
+            }
+        });
+
+        // Formulario 2: Eliminar Alumno
+        document.getElementById('formEliminarAlumno').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const button = e.target.querySelector('button');
+            const originalText = button.textContent;
+            setLoading(button, true);
+
+            const data = {
+                matricula: document.getElementById('alumnoMatriculaEliminar').value.trim()
+            };
+
+            try {
+                const response = await fetch('http://localhost:5001/api/puente/eliminar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('msgEliminarAlumno', `✅ ${result.message}`, true);
+                    e.target.reset();
+                    cargarAlumnos(); // Actualizar tabla
+                } else {
+                    showMessage('msgEliminarAlumno', `❌ ${result.message}`, false);
+                }
+            } catch (error) {
+                showMessage('msgEliminarAlumno', `❌ Error de conexión: ${error.message}. Verifica que el servidor esté corriendo en http://localhost:5001`, false);
+            } finally {
+                button.textContent = originalText;
+                setLoading(button, false);
+            }
+        });
+
+        // ============================================================================
+        // GESTIÓN DE CURSOS (REST API)
+        // ============================================================================
+
+        // Formulario 3: Crear Curso
+        document.getElementById('formCrearCurso').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const button = e.target.querySelector('button');
+            const originalText = button.textContent;
+            setLoading(button, true);
+
+            const data = {
+                nombre: document.getElementById('cursoNombre').value.trim(),
+                fechaInicio: document.getElementById('cursoFechaInicio').value,
+                creditos: parseInt(document.getElementById('cursoCreditos').value)
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/api/cursos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    showMessage('msgCrearCurso', `✅ Curso "${result.nombre}" creado exitosamente con ${result.creditos} créditos`, true);
+                    e.target.reset();
+                    cargarCursos(); // Actualizar tabla
+                } else {
+                    const errorText = await response.text();
+                    showMessage('msgCrearCurso', `❌ Error: ${errorText}`, false);
+                }
+            } catch (error) {
+                showMessage('msgCrearCurso', `❌ Error de conexión: ${error.message}. Verifica que el servidor esté corriendo en http://localhost:8080`, false);
+            } finally {
+                button.textContent = originalText;
+                setLoading(button, false);
+            }
+        });
+
+        // Formulario 4: Editar Curso
+        document.getElementById('formEditarCurso').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const button = e.target.querySelector('button');
+            const originalText = button.textContent;
+            setLoading(button, true);
+
+            const busqueda = document.getElementById('cursoBuscar').value.trim();
+            const nuevaFecha = document.getElementById('cursoNuevaFecha').value;
+
+            // Detectar si es un ID numérico o un nombre
+            const esNumero = /^\d+$/.test(busqueda);
+
+            let data;
+            if (esNumero) {
+                // Buscar por ID
+                data = {
+                    id: parseInt(busqueda),
+                    fechaInicio: nuevaFecha
+                };
+            } else {
+                // Buscar por nombre
+                data = {
+                    nombre: busqueda,
+                    fechaInicio: nuevaFecha
+                };
+            }
+
+            try {
+                const response = await fetch('http://localhost:8080/api/cursos/editar', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const tipoBusqueda = esNumero ? `ID ${busqueda}` : `"${busqueda}"`;
+                    showMessage('msgEditarCurso', `✅ Curso ${tipoBusqueda} actualizado. Nueva fecha: ${result.fechaInicio}`, true);
+                    e.target.reset();
+                    cargarCursos(); // Actualizar tabla
+                } else {
+                    const errorText = await response.text();
+                    showMessage('msgEditarCurso', `❌ ${errorText}`, false);
+                }
+            } catch (error) {
+                showMessage('msgEditarCurso', `❌ Error de conexión: ${error.message}. Verifica que el servidor esté corriendo en http://localhost:8080`, false);
+            } finally {
+                button.textContent = originalText;
+                setLoading(button, false);
+            }
+        });
+
+        // ============================================================================
+        // INICIALIZACIÓN
+        // ============================================================================
+
+        // Cargar datos al iniciar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('🎓 Sistema Universitario cargado correctamente');
+            console.log('📡 API Alumnos (SOAP): http://localhost:5001');
+            console.log('📡 API Cursos (REST): http://localhost:8080');
+
+            // Cargar datos iniciales
+            cargarAlumnos();
+            cargarCursos();
+        });
+    </script>
+</body>
+
+</html>

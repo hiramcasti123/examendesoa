@@ -1,0 +1,6 @@
+spyne==2.14.0
+flask==3.0.0
+flask-cors==4.0.0
+mysql-connector-python==8.2.0
+lxml==4.9.3
+zeep==4.2.1

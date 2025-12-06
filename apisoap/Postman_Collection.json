@@ -1,0 +1,229 @@
+{
+    "info": {
+        "name": "API SOAP - Gestión de Alumnos (Examen)",
+        "description": "Colección completa de Postman para probar la API SOAP y los endpoints JSON Bridge",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "JSON Bridge",
+            "item": [
+                {
+                    "name": "Crear Alumno (JSON)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nombre\": \"Juan Pérez García\",\n    \"matricula\": \"12345\",\n    \"carrera\": \"Ingeniería en Sistemas\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5001/api/puente/crear",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                "api",
+                                "puente",
+                                "crear"
+                            ]
+                        },
+                        "description": "Crea un nuevo alumno usando el endpoint JSON Bridge"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Eliminar Alumno (JSON)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"matricula\": \"12345\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5001/api/puente/eliminar",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                "api",
+                                "puente",
+                                "eliminar"
+                            ]
+                        },
+                        "description": "Elimina un alumno usando el endpoint JSON Bridge. Primero hace SELECT para validar."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Eliminar Alumno No Existente (Validación)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"matricula\": \"NOEXISTE99999\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5001/api/puente/eliminar",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                "api",
+                                "puente",
+                                "eliminar"
+                            ]
+                        },
+                        "description": "Prueba la validación SELECT - debe retornar error indicando que no se encontró la matrícula"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "SOAP Service",
+            "item": [
+                {
+                    "name": "Crear Alumno (SOAP)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "text/xml"
+                            },
+                            {
+                                "key": "SOAPAction",
+                                "value": "crear_alumno"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tns=\"universidad.soap.alumnos\">\n    <soap:Body>\n        <tns:crear_alumno>\n            <nombre>María González López</nombre>\n            <matricula>67890</matricula>\n            <carrera>Ingeniería Industrial</carrera>\n        </tns:crear_alumno>\n    </soap:Body>\n</soap:Envelope>"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5001/soap",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                "soap"
+                            ]
+                        },
+                        "description": "Crea un nuevo alumno usando el servicio SOAP"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Eliminar Alumno (SOAP)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "text/xml"
+                            },
+                            {
+                                "key": "SOAPAction",
+                                "value": "eliminar_alumno"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tns=\"universidad.soap.alumnos\">\n    <soap:Body>\n        <tns:eliminar_alumno>\n            <matricula>67890</matricula>\n        </tns:eliminar_alumno>\n    </soap:Body>\n</soap:Envelope>"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5001/soap",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                "soap"
+                            ]
+                        },
+                        "description": "Elimina un alumno usando el servicio SOAP. Incluye validación SELECT antes de DELETE."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get WSDL",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5001/soap?wsdl",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                "soap"
+                            ],
+                            "query": [
+                                {
+                                    "key": "wsdl",
+                                    "value": null
+                                }
+                            ]
+                        },
+                        "description": "Obtiene el WSDL del servicio SOAP"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Health Check",
+            "item": [
+                {
+                    "name": "Página Principal",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:5001/",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5001",
+                            "path": [
+                                ""
+                            ]
+                        },
+                        "description": "Verifica que el servidor esté funcionando"
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}
